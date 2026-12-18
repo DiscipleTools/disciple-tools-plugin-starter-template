@@ -311,6 +311,9 @@ class Disciple_Tools_Plugin_Starter_Template_Magic_Login_User_App extends DT_Mag
                     'methods'  => 'GET',
                     'callback' => [ $this, 'endpoint_get' ],
                     'permission_callback' => function( WP_REST_Request $request ){
+                        if ( !is_user_logged_in() ) {
+                            return false;
+                        }
                         $magic = new DT_Magic_URL( $this->root );
 
                         return $magic->verify_rest_endpoint_permissions_on_post( $request );
@@ -324,6 +327,9 @@ class Disciple_Tools_Plugin_Starter_Template_Magic_Login_User_App extends DT_Mag
                     'methods'  => 'POST',
                     'callback' => [ $this, 'update_record' ],
                     'permission_callback' => function( WP_REST_Request $request ){
+                        if ( !is_user_logged_in() ) {
+                            return false;
+                        }
                         $magic = new DT_Magic_URL( $this->root );
 
                         return $magic->verify_rest_endpoint_permissions_on_post( $request );
